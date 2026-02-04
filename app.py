@@ -11,42 +11,47 @@ st.set_page_config(
 )
 
 # =============================
-# Flipkart Page Background + UI
+# Glassmorphism + Background
 # =============================
 st.markdown(
     """
     <style>
-    /* Background image similar to Flipkart page */
+    /* Background image */
     .stApp {
         background-image: url("https://dizimods.com/wp-content/uploads/2023/12/flipkart-big-bachat-dhamaal-sale1677826995237.jpg");
         background-size: cover;
+        background-position: center;
         background-attachment: fixed;
     }
 
-    /* White card container */
-    .block-container {
-        background-color: rgba(255, 255, 255, 0.95);
-        padding: 2.5rem;
-        border-radius: 16px;
-        box-shadow: 0px 6px 18px rgba(0,0,0,0.15);
-        margin-top: 30px;
+    /* Glass container */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 18px;
+        padding: 30px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        border: 1px solid rgba(255,255,255,0.3);
+        margin-top: 25px;
     }
 
     /* Text area */
     textarea {
-        background-color: #ffffff !important;
-        border-radius: 8px !important;
-        border: 1px solid #dcdcdc !important;
+        background: rgba(255,255,255,0.6) !important;
+        border-radius: 10px !important;
+        border: none !important;
         font-size: 16px;
+        backdrop-filter: blur(6px);
     }
 
     /* Button */
     .stButton>button {
         background-color: #2874F0;
         color: white;
-        border-radius: 8px;
+        border-radius: 10px;
         font-weight: 600;
-        padding: 8px 24px;
+        padding: 10px 26px;
         border: none;
     }
 
@@ -85,12 +90,11 @@ NEGATIVE_WORDS = [
 NEGATIONS = ["not", "no", "never"]
 
 # =============================
-# Context-Based Sentiment Logic
+# Context-Based Sentiment
 # =============================
 def get_sentiment(text):
     text = text.lower()
 
-    # Handle negation like "not good"
     for neg in NEGATIONS:
         for pos in POSITIVE_WORDS:
             if f"{neg} {pos}" in text:
@@ -111,21 +115,24 @@ def get_sentiment(text):
             return "😞 Negative", "⭐⭐"
 
 # =============================
-# UI
+# UI (Glass View)
 # =============================
 st.markdown(
     """
-    <h1 style="text-align:center; color:#2874F0;">
-        🛒 Flipkart Customer Review Analysis
-    </h1>
-    <p style="text-align:center; font-size:17px;">
-        Smart sentiment detection from customer reviews
-    </p>
+    <div class="glass-card">
+        <h1 style="text-align:center; color:#2874F0;">
+            🛒 Flipkart Customer Review Analysis
+        </h1>
+        <p style="text-align:center; font-size:17px;">
+            Smart sentiment detection from customer reviews
+        </p>
+    </div>
     """,
     unsafe_allow_html=True
 )
 
-st.markdown("---")
+# Input Section
+st.markdown('<div class="glass-card">', unsafe_allow_html=True)
 
 review_text = st.text_area(
     "✍️ Enter Customer Review",
@@ -134,25 +141,19 @@ review_text = st.text_area(
 )
 
 if st.button("🔍 Analyze Review"):
-    if review_text.strip() == "":
-        st.warning("⚠️ Please enter a review.")
-    else:
+    if review_text.strip() != "":
         sentiment, stars = get_sentiment(review_text)
 
         st.markdown(
             f"""
-            <div style="
-                background-color:#F1F3F6;
-                padding:30px;
-                border-radius:15px;
-                margin-top:25px;
-                text-align:center;
-            ">
+            <div class="glass-card" style="text-align:center;">
                 <h2>{stars}</h2>
                 <h1>{sentiment}</h1>
             </div>
             """,
             unsafe_allow_html=True
         )
+    else:
+        st.warning("⚠️ Please enter a review.")
 
-st.markdown("---")
+st.markdown('</div>', unsafe_allow_html=True)
